@@ -62,6 +62,8 @@
   </defs>
 </svg>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <!-- ================= HEADER ================= -->
 <header class="header" id="header">
   <div class="container">
@@ -667,6 +669,23 @@
   // FAQ: one open at a time
   document.querySelectorAll('.faq-item').forEach(item => item.addEventListener('toggle', () => {
     if (item.open) document.querySelectorAll('.faq-item').forEach(o => { if (o !== item) o.open = false; });
+  }));
+
+  // Scroll progress
+  const prog = document.getElementById('scrollProgress');
+  const onProg = () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };
+  addEventListener('scroll', onProg, { passive: true }); onProg();
+
+  // Stagger siblings that reveal together
+  document.querySelectorAll('.venues, .feat-grid, .v-feats, .about-grid, .af-list, .faq-list, .cats').forEach(group => {
+    [...group.children].forEach((el, i) => el.style.setProperty('--d', (i % 6) * 0.08 + 's'));
+  });
+
+  // Cursor glare on glass cards
+  document.querySelectorAll('.feat, .af-item, .about-card, .cat').forEach(card => card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
   // Reveal on scroll
