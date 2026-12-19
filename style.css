@@ -973,3 +973,69 @@ html[dir="rtl"] .carousel-nav .icon { transform: scaleX(-1); }
 .header .nav-links a:hover, .header .nav-links a.active { color: var(--blue-600); background: rgba(77,93,238,.08); }
 .header .menu-btn { color: var(--blue-600); border-color: rgba(77,93,238,.2); background: rgba(77,93,238,.06); }
 .header .lang-btn { border-color: transparent; }
+
+/* Header: solid white */
+.header .nav, .header.scrolled .nav { background: #fff; }
+
+/* =========================================================
+   INTERACTIVE LIGHT & MOTION
+   ========================================================= */
+/* Cursor spotlight inside big colored sections */
+.spot {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background:
+    radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,255,255,.22), transparent 60%),
+    radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(83,203,255,.35), transparent 70%);
+}
+.spot-on > .spot, .spot-on > .spot { opacity: 1; }
+.final-box > .spot { z-index: 1; }
+
+/* Glowing border that follows the cursor on cards */
+.glowable { position: relative; isolation: isolate; }
+.glowable::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; z-index: 3; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(83,203,255,1), rgba(77,93,238,.75) 35%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .35s;
+}
+.glowable:hover::after { opacity: 1; }
+/* soft inner light for cards that didn't have one */
+.venue-body, .v-feat, .faq-item summary, .kpi { position: relative; }
+.v-feat, .faq-item, .venue { --glow: rgba(83,203,255,.14); }
+.v-feat:hover, .faq-item:hover, .venue:hover {
+  background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 65%);
+}
+.v-feat:hover { --glow: rgba(255,255,255,.16); }
+.glowable:hover { box-shadow: 0 24px 50px -22px rgba(77,93,238,.55), 0 0 0 1px rgba(83,203,255,.15); }
+
+/* 3D tilt (transform set from JS) */
+.tilt { transform-style: preserve-3d; will-change: transform; transition: opacity .7s ease var(--d, 0s), transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.tilt.tilting { transition: opacity .7s ease, transform .08s linear, box-shadow .3s, border-color .3s; }
+
+/* Magnetic buttons */
+.magnetic { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .2s, background .2s; }
+.magnetic.pulling { transition: transform .1s linear, box-shadow .2s, background .2s; }
+
+/* Click ripple */
+.btn, .store-btn, .lang-btn, .carousel-nav button, .cat { position: relative; overflow: hidden; }
+.ripple { position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0); opacity: .55;
+  background: radial-gradient(circle, #fff 0%, rgba(255,255,255,.4) 40%, transparent 70%); animation: ripple .7s ease-out forwards; }
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* Hero parallax wrapper */
+.hero-visual { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+
+/* Animated gradient ring behind primary buttons on hover */
+.btn-primary:hover { box-shadow: 0 0 0 4px rgba(83,203,255,.25), 0 16px 34px -10px rgba(83,203,255,.9); }
+
+/* Icon glow on hover */
+.feat:hover .f-ic, .af-item:hover .f-ic, .v-feat:hover .f-ic, .cat:hover .cat-ic { box-shadow: 0 0 0 6px rgba(83,203,255,.18), 0 12px 26px -8px rgba(77,93,238,.8); }
+
+@media (hover: none), (pointer: coarse) {
+  .spot, .glowable::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot, .glowable::after, .ripple { display: none !important; }
+  .tilt, .magnetic, .hero-visual { transform: none !important; }
+}

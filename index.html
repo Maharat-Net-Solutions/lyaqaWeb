@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261219c" />
 </head>
 <body>
 
@@ -738,6 +738,80 @@
   vNext.addEventListener('click', () => ven.scrollBy({ left: step() * dir() }));
   ven.addEventListener('scroll', updateVen, { passive: true });
   addEventListener('resize', updateVen); updateVen();
+
+
+  // ===== Interactive light & motion (desktop pointers only) =====
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Click ripple (all devices)
+  document.querySelectorAll('.btn, .store-btn, .lang-btn, .carousel-nav button, .cat').forEach(el => el.addEventListener('pointerdown', e => {
+    if (still) return;
+    const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height);
+    const sp = document.createElement('span'); sp.className = 'ripple';
+    sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+    el.appendChild(sp); setTimeout(() => sp.remove(), 700);
+  }));
+
+  if (fine && !still) {
+    // Spotlight that follows the cursor in colored sections
+    document.querySelectorAll('.hero, .vendor, .final-box, .hub-showcase, .contact-card').forEach(sec => {
+      const spot = document.createElement('div'); spot.className = 'spot'; sec.prepend(spot);
+      sec.addEventListener('pointermove', e => {
+        const r = sec.getBoundingClientRect();
+        sec.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+        sec.classList.add('spot-on');
+      });
+      sec.addEventListener('pointerleave', () => sec.classList.remove('spot-on'));
+    });
+
+    // Cursor-following glow border + inner light on cards
+    const glowSel = '.venue, .feat, .af-item, .about-card, .v-feat, .cat, .faq-item, .kpi, .cta-strip, .search-bar, .steps, .dash, .contact-line';
+    document.querySelectorAll(glowSel).forEach(card => {
+      card.classList.add('glowable');
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // 3D tilt
+    document.querySelectorAll('.venue, .feat, .af-item, .about-card, .v-feat').forEach(card => {
+      card.classList.add('tilt');
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        card.classList.add('tilting');
+        card.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+    });
+
+    // Magnetic buttons
+    document.querySelectorAll('.btn, .store-btn, .lang-btn, .carousel-nav button, .marquee-toggle').forEach(btn => {
+      btn.classList.add('magnetic');
+      btn.addEventListener('pointermove', e => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        btn.classList.add('pulling');
+        btn.style.transform = `translate(${dx * .22}px, ${dy * .3}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.classList.remove('pulling'); btn.style.transform = ''; });
+    });
+
+    // Hero parallax
+    const hero = document.querySelector('.hero'), hv = document.querySelector('.hero-visual'), hc = document.querySelector('.hero-copy');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      hv.style.transform = `translate(${px * -22}px, ${py * -14}px)`;
+      hc.style.transform = `translate(${px * 8}px, ${py * 6}px)`;
+    });
+    hero.addEventListener('pointerleave', () => { hv.style.transform = ''; hc.style.transform = ''; });
+    hc.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)';
+  }
 
   // Reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(en => {
