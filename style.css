@@ -965,3 +965,11 @@ html[dir="rtl"] .carousel-nav .icon { transform: scaleX(-1); }
   .marquee-track { animation: none !important; }
   .label::after { display: none; }
 }
+
+/* Header: always white (app identity) */
+.header .nav { background: rgba(255,255,255,.92); border-color: rgba(77,93,238,.12); box-shadow: 0 14px 40px -20px rgba(42,54,184,.45); }
+.header .logo, .header .logo-mark { color: var(--blue-600); }
+.header .nav-links a { color: var(--text); }
+.header .nav-links a:hover, .header .nav-links a.active { color: var(--blue-600); background: rgba(77,93,238,.08); }
+.header .menu-btn { color: var(--blue-600); border-color: rgba(77,93,238,.2); background: rgba(77,93,238,.06); }
+.header .lang-btn { border-color: transparent; }
