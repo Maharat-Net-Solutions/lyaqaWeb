@@ -52,13 +52,15 @@
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-playtri" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
     <!-- store logos (filled) -->
     <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5.1c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></symbol>
     <symbol id="i-gplay" viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2Z"/><path d="m17 15.4-3.3-3.4L17 8.6l4 2.3c1.1.6 1.1 1.7 0 2.3Z" opacity=".85"/><path d="M17 15.4 13.7 12 3.6 22.2c.4.4 1 .4 1.7 0Z" opacity=".7"/><path d="M17 8.6 5.3 1.8c-.7-.4-1.3-.4-1.7 0L13.7 12Z" opacity=".55"/></symbol>
     <!-- LYAQA mark (simplified — replace with the official logo file) -->
-    <symbol id="logo-mark" viewBox="0 0 48 48"><circle cx="31" cy="7.5" r="5" fill="#fff"/><path d="M18 17c4-4 10-5 15-2.5l-6 9.5 7 5-9 13.5" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 24 14 31.5" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/><path d="M8 22h8M5 28h6" stroke="#3fb8f5" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><circle cx="31" cy="7.5" r="5" fill="currentColor"/><path d="M18 17c4-4 10-5 15-2.5l-6 9.5 7 5-9 13.5" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 24 14 31.5" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/><path d="M8 22h8M5 28h6" stroke="#3fb8f5" stroke-width="3.5" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -173,6 +175,15 @@
   </div>
 
 
+<!-- Marquee -->
+<div class="marquee" id="marquee">
+  <div class="marquee-track">
+    <div class="marquee-group"><span data-ar="بادل">Padel</span><span data-ar="كرة القدم">Football</span><span data-ar="تنس">Tennis</span><span data-ar="كرة السلة">Basketball</span><span data-ar="لياقة">Fitness</span><span data-ar="يوغا">Yoga</span><span data-ar="دبي مارينا">Dubai Marina</span><span data-ar="جميرا">Jumeirah</span><span data-ar="مدينة دبي الرياضية">Dubai Sports City</span><span data-ar="أبوظبي">Abu Dhabi</span><span data-ar="الشارقة">Sharjah</span></div>
+    <div class="marquee-group" aria-hidden="true"><span data-ar="بادل">Padel</span><span data-ar="كرة القدم">Football</span><span data-ar="تنس">Tennis</span><span data-ar="كرة السلة">Basketball</span><span data-ar="لياقة">Fitness</span><span data-ar="يوغا">Yoga</span><span data-ar="دبي مارينا">Dubai Marina</span><span data-ar="جميرا">Jumeirah</span><span data-ar="مدينة دبي الرياضية">Dubai Sports City</span><span data-ar="أبوظبي">Abu Dhabi</span><span data-ar="الشارقة">Sharjah</span></div>
+  </div>
+  <button class="marquee-toggle" id="marqueeToggle" type="button" aria-label="Pause"><svg class="icon i-pause-s"><use href="#i-pause"/></svg><svg class="icon i-play-s"><use href="#i-playtri"/></svg></button>
+</div>
+
 <!-- ================= NEAR YOU ================= -->
 <section class="near" id="near">
   <div class="blob b1"></div><div class="blob b2"></div>
@@ -191,13 +202,19 @@
       <a href="#near" class="cat glass"><span class="cat-ic"><svg class="icon"><use href="#i-yoga"/></svg></span><span data-ar="يوغا">Yoga</span></a>
     </div>
 
+    <div class="near-head" id="nearHead">
     <div class="section-head reveal" style="margin-bottom:28px">
       <span class="label" data-ar="بالقرب منك">Near you</span>
       <h2 data-ar="هل تبحث عن <span class='accent'>أنشطة بالقرب منك؟</span>">Are you looking for <span class="accent">activities near you?</span></h2>
       <p class="lead" data-ar="ملاعب ونوادٍ وحصص من حولك، جاهزة للحجز. ماذا تنتظر؟">Courts, clubs and classes around you, ready to book. What are you waiting for?</p>
     </div>
+    <div class="carousel-nav">
+      <button type="button" id="venPrev" aria-label="Previous"><svg class="icon icon-sm"><use href="#i-back"/></svg></button>
+      <button type="button" id="venNext" aria-label="Next"><svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+    </div>
+    </div>
 
-    <div class="venues">
+    <div class="venues" id="venues">
       <!-- Card 1 -->
       <article class="venue glass reveal">
         <div class="venue-img">
@@ -688,6 +705,40 @@
     card.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
+
+  // Marquee pause / play
+  const marquee = document.getElementById('marquee');
+  document.getElementById('marqueeToggle').addEventListener('click', e => {
+    const p = marquee.classList.toggle('paused');
+    e.currentTarget.setAttribute('aria-label', p ? 'Play' : 'Pause');
+  });
+
+  // Hero cards take turns being active (pause on hover)
+  const cards = [...document.querySelectorAll('.float-card')];
+  let ci = 0, hold = false;
+  cards.forEach((c, i) => {
+    c.addEventListener('mouseenter', () => { hold = true; cards.forEach(x => x.classList.remove('is-active')); c.classList.add('is-active'); ci = i; });
+    c.addEventListener('mouseleave', () => { hold = false; });
+  });
+  const cycle = () => { if (hold || !cards.length) return; cards.forEach(x => x.classList.remove('is-active')); cards[ci % cards.length].classList.add('is-active'); ci++; };
+  setTimeout(() => { cycle(); setInterval(cycle, 3000); }, 1800);
+
+  // Venue carousel arrows
+  const ven = document.getElementById('venues'), nearHead = document.getElementById('nearHead');
+  const vPrev = document.getElementById('venPrev'), vNext = document.getElementById('venNext');
+  const step = () => (ven.firstElementChild ? ven.firstElementChild.getBoundingClientRect().width + 14 : 300);
+  const dir = () => (document.documentElement.dir === 'rtl' ? -1 : 1);
+  const updateVen = () => {
+    const over = ven.scrollWidth > ven.clientWidth + 4;
+    nearHead.classList.toggle('has-overflow', over);
+    const x = Math.abs(ven.scrollLeft), max = ven.scrollWidth - ven.clientWidth;
+    vPrev.disabled = x < 4; vNext.disabled = x > max - 4;
+  };
+  vPrev.addEventListener('click', () => ven.scrollBy({ left: -step() * dir() }));
+  vNext.addEventListener('click', () => ven.scrollBy({ left: step() * dir() }));
+  ven.addEventListener('scroll', updateVen, { passive: true });
+  addEventListener('resize', updateVen); updateVen();
+
   // Reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
@@ -704,6 +755,7 @@
     html.lang = lang;
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('langLabel').textContent = lang === 'ar' ? 'En' : 'Ar';
+    if (typeof updateVen === 'function') { ven.scrollLeft = 0; updateVen(); }
     try { localStorage.setItem('lyaqa-lang', lang); } catch (e) {}
   };
   document.getElementById('langBtn').addEventListener('click', () => setLang(html.lang === 'ar' ? 'en' : 'ar'));
