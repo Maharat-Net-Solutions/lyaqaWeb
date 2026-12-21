@@ -57,10 +57,11 @@
     ]
   }
   </script>
+  <link rel="preload" as="image" href="../images/home-banner.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=v2-1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=v2-2" />
 </head>
 <body>
 
@@ -106,6 +107,13 @@
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-playtri" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2Z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.6.8-.6.3-1.6.4-2.8-.1a9.6 9.6 0 0 1-4.7-4.7c-.5-1.2-.4-2.2-.1-2.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pin-fill" viewBox="0 0 24 24"><path d="M12 22s8-6 8-12a8 8 0 0 0-16 0c0 6 8 12 8 12Z" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
     <!-- store logos (filled) -->
@@ -138,6 +146,7 @@
 
       <div class="nav-actions">
         <a href="#download" class="btn btn-primary btn-sm js-get-app" data-ar="حمّل التطبيق">Get the App</a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><svg class="icon icon-sm i-moon-s"><use href="#i-moon"/></svg><svg class="icon icon-sm i-sun-s"><use href="#i-sun"/></svg></button>
         <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
           <svg class="icon icon-sm"><use href="#i-globe"/></svg><span id="langLabel">Ar</span>
         </button>
@@ -184,7 +193,8 @@
         <span><strong data-ar="دفع إلكتروني آمن">Secure online payment</strong><small data-ar="بلا اتصالات ولا انتظار">No calls, no waiting</small></span>
       </div>
 
-      <img class="hero-img" src="../images/home-banner.png" alt="LYAQA app screens: store, home and sign-in" width="913" height="612" />
+      <button class="watch-btn" id="watchBtn" type="button"><span class="watch-ic"><svg class="icon"><use href="#i-playtri"/></svg></span><span data-ar="شاهد التطبيق">Watch the app</span></button>
+      <img class="hero-img" fetchpriority="high" decoding="async" src="../images/home-banner.webp" alt="LYAQA app screens: store, home and sign-in" width="913" height="612" />
     </div>
   </div>
 </section>
@@ -268,7 +278,7 @@
 
     <div class="venues" id="venues">
       <!-- Card 1 -->
-      <article class="venue glass reveal" data-sport="football">
+      <article class="venue glass reveal" data-sport="football" data-city="dubai">
         <div class="venue-img">
           <img src="https://images.unsplash.com/photo-1693683223591-59fb0ec0ce86?auto=format&amp;fit=crop&amp;q=75&amp;w=700" srcset="https://images.unsplash.com/photo-1693683223591-59fb0ec0ce86?auto=format&amp;fit=crop&amp;q=75&amp;w=480 480w, https://images.unsplash.com/photo-1693683223591-59fb0ec0ce86?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w, https://images.unsplash.com/photo-1693683223591-59fb0ec0ce86?auto=format&amp;fit=crop&amp;q=75&amp;w=1000 1000w" sizes="(max-width: 640px) 80vw, (max-width: 1080px) 50vw, 25vw" alt="Football on an artificial turf pitch" loading="lazy" decoding="async" width="700" height="450" />
           <span class="venue-tag" data-ar="ملعب كرة قدم">Football pitch</span>
@@ -285,7 +295,7 @@
       </article>
 
       <!-- Card 2 -->
-      <article class="venue glass reveal" data-sport="fitness">
+      <article class="venue glass reveal" data-sport="fitness" data-city="dubai">
         <div class="venue-img">
           <img src="https://images.unsplash.com/photo-1689877020200-403d8542d95d?auto=format&amp;fit=crop&amp;q=75&amp;w=700" srcset="https://images.unsplash.com/photo-1689877020200-403d8542d95d?auto=format&amp;fit=crop&amp;q=75&amp;w=480 480w, https://images.unsplash.com/photo-1689877020200-403d8542d95d?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w, https://images.unsplash.com/photo-1689877020200-403d8542d95d?auto=format&amp;fit=crop&amp;q=75&amp;w=1000 1000w" sizes="(max-width: 640px) 80vw, (max-width: 1080px) 50vw, 25vw" alt="Sports club gym floor with weights and benches" loading="lazy" decoding="async" width="700" height="450" />
           <span class="venue-tag" data-ar="نادٍ رياضي">Sports club</span>
@@ -302,7 +312,7 @@
       </article>
 
       <!-- Card 3 -->
-      <article class="venue glass reveal" data-sport="padel">
+      <article class="venue glass reveal" data-sport="padel" data-city="dubai">
         <div class="venue-img">
           <img src="https://images.unsplash.com/photo-1646649853703-7645147474ba?auto=format&amp;fit=crop&amp;q=75&amp;w=700" srcset="https://images.unsplash.com/photo-1646649853703-7645147474ba?auto=format&amp;fit=crop&amp;q=75&amp;w=480 480w, https://images.unsplash.com/photo-1646649853703-7645147474ba?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w, https://images.unsplash.com/photo-1646649853703-7645147474ba?auto=format&amp;fit=crop&amp;q=75&amp;w=1000 1000w" sizes="(max-width: 640px) 80vw, (max-width: 1080px) 50vw, 25vw" alt="Padel rackets and balls on a blue padel court" loading="lazy" decoding="async" width="700" height="450" />
           <span class="venue-tag" data-ar="ملعب بادل">Padel court</span>
@@ -319,7 +329,7 @@
       </article>
 
       <!-- Card 4 -->
-      <article class="venue glass reveal" data-sport="tennis">
+      <article class="venue glass reveal" data-sport="tennis" data-city="dubai">
         <div class="venue-img">
           <img src="https://images.unsplash.com/photo-1547934045-2942d193cb49?auto=format&amp;fit=crop&amp;q=75&amp;w=700" srcset="https://images.unsplash.com/photo-1547934045-2942d193cb49?auto=format&amp;fit=crop&amp;q=75&amp;w=480 480w, https://images.unsplash.com/photo-1547934045-2942d193cb49?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w, https://images.unsplash.com/photo-1547934045-2942d193cb49?auto=format&amp;fit=crop&amp;q=75&amp;w=1000 1000w" sizes="(max-width: 640px) 80vw, (max-width: 1080px) 50vw, 25vw" alt="Blue hard tennis court lines" loading="lazy" decoding="async" width="700" height="450" />
           <span class="venue-tag" data-ar="ملعب تنس">Tennis court</span>
@@ -339,6 +349,47 @@
   </div>
 </section>
 
+<!-- ================= UAE MAP ================= -->
+<section class="section uae" id="uae">
+  <div class="container uae-grid">
+    <div class="uae-copy reveal">
+      <span class="label" data-ar="الإمارات">UAE</span>
+      <h2 class="uae-title" data-ar="أينما كنت <span class='accent'>في الإمارات</span>">Wherever you are <span class="accent">in the UAE</span></h2>
+      <p class="lead" data-ar="اختر مدينتك على الخريطة لتشاهد ما حولك.">Pick your city on the map to see what's around you.</p>
+      <div class="city-card glass" id="cityCard" aria-live="polite">
+        <div class="city-card-head"><svg class="icon"><use href="#i-pin-fill"/></svg><strong id="cityName">Dubai</strong></div>
+        <p id="cityInfo"></p>
+        <div class="city-areas" id="cityAreas"></div>
+        <a href="#venues" class="btn btn-primary btn-sm" id="cityCta"></a>
+      </div>
+    </div>
+    <div class="uae-map reveal">
+      <svg viewBox="0 0 540 400" role="img" aria-label="Map of the UAE">
+        <defs>
+          <linearGradient id="uaeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8bf7"/><stop offset="1" stop-color="#3a47d4"/></linearGradient>
+          <pattern id="uaeDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,.35)"/></pattern>
+        </defs>
+        <polygon class="uae-shape" points="28,205 45,225 140,220 210,220 305,180 360,145 370,130 400,103 410,94 425,75 465,50 477,30 497,70 505,118 506,130 480,140 465,180 450,205 420,240 390,360 370,370 130,335 30,220" fill="url(#uaeFill)"/>
+        <polygon points="28,205 45,225 140,220 210,220 305,180 360,145 370,130 400,103 410,94 425,75 465,50 477,30 497,70 505,118 506,130 480,140 465,180 450,205 420,240 390,360 370,370 130,335 30,220" fill="url(#uaeDots)"/>
+        <polygon class="uae-outline" points="28,205 45,225 140,220 210,220 305,180 360,145 370,130 400,103 410,94 425,75 465,50 477,30 497,70 505,118 506,130 480,140 465,180 450,205 420,240 390,360 370,370 130,335 30,220" fill="none"/>
+        <g class="city" data-city="abudhabi" tabindex="0" role="button" aria-label="Abu Dhabi" transform="translate(307 185)"><circle class="city-pulse" r="10"/><circle class="city-dot" r="7"/><text x="0" y="28" text-anchor="middle" data-ar="أبوظبي">Abu Dhabi</text></g>
+        <g class="city" data-city="dubai" tabindex="0" role="button" aria-label="Dubai" transform="translate(397 110)"><circle class="city-pulse" r="10"/><circle class="city-dot" r="7"/><text x="12" y="26" data-ar="دبي">Dubai</text></g>
+        <g class="city" data-city="sharjah" tabindex="0" role="button" aria-label="Sharjah" transform="translate(412 95)"><circle class="city-pulse" r="10"/><circle class="city-dot" r="7"/><text x="-12" y="-14" text-anchor="end" data-ar="الشارقة">Sharjah</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COUNTERS (sample data) ================= -->
+<section class="stats" id="stats">
+  <div class="container">
+    <div class="stats-box reveal">
+      <span class="sample-badge" data-ar="أرقام تجريبية — استبدلوها بالأرقام الحقيقية">Sample figures — replace with real numbers</span>
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= HOW IT WORKS ================= -->
 <section class="section how" id="how">
   <div class="blob b1"></div>
@@ -353,21 +404,21 @@
         <div class="how-ic"><svg class="icon"><use href="#i-locate"/></svg></div>
         <h3 data-ar="اعثر عليه بالقرب منك">Find it near you</h3>
         <p data-ar="يعرض البحث حسب الموقع أقرب الملاعب والنوادي والحصص أولاً، أينما كنت في الإمارات.">Location-based search shows the closest courts, clubs and classes first, wherever you are in the UAE.</p>
-        <div class="how-inline"><img src="../images/screen-home.png" alt="LYAQA Hub home screen" loading="lazy" width="200" height="434" /></div>
+        <div class="how-inline"><img src="../images/screen-home.webp" alt="LYAQA Hub home screen" loading="lazy" width="200" height="434" /></div>
       </article>
       <article class="how-step" data-step="1">
         <span class="how-num">02</span>
         <div class="how-ic"><svg class="icon"><use href="#i-tap"/></svg></div>
         <h3 data-ar="احجز بلمسات قليلة">Book in a few taps</h3>
         <p data-ar="اختر الوقت وأكّد وادفع إلكترونياً بأمان، بلا اتصالات ولا انتظار.">Pick your time, confirm and pay securely online. No calls, no waiting.</p>
-        <div class="how-inline"><img src="../images/screen-booking.png" alt="LYAQA booking screen with size, date and time" loading="lazy" width="200" height="434" /></div>
+        <div class="how-inline"><img src="../images/screen-booking.webp" alt="LYAQA booking screen with size, date and time" loading="lazy" width="200" height="434" /></div>
       </article>
       <article class="how-step" data-step="2">
         <span class="how-num">03</span>
         <div class="how-ic"><svg class="icon"><use href="#i-bag"/></svg></div>
         <h3 data-ar="تغذَّ وتسوّق">Fuel and shop</h3>
         <p data-ar="اكتشف التغذية وتسوّق ملابس ومعدات رياضية أصلية من علامات معروفة بالتوصيل إلى بابك.">Explore nutrition and shop genuine sportswear and gear from top brands, delivered to your door.</p>
-        <div class="how-inline"><img src="../images/screen-store.png" alt="LYAQA store screen" loading="lazy" width="200" height="434" /></div>
+        <div class="how-inline"><img src="../images/screen-store.webp" alt="LYAQA store screen" loading="lazy" width="200" height="434" /></div>
       </article>
     </div>
 
@@ -376,13 +427,111 @@
         <div class="how-circle"></div>
         <div class="how-phone">
           <div class="how-screen">
-            <img class="is-on" src="../images/screen-home.png" alt="" />
-            <img src="../images/screen-booking.png" alt="" />
-            <img src="../images/screen-store.png" alt="" />
+            <img class="is-on" src="../images/screen-home.webp" alt="" />
+            <img src="../images/screen-booking.webp" alt="" />
+            <img src="../images/screen-store.webp" alt="" />
           </div>
         </div>
         <div class="how-dots"><i class="is-on"></i><i></i><i></i></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO IS IT FOR (tabs) ================= -->
+<section class="section who" id="who">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="label" data-ar="لمين لياقة؟">Who is LYAQA for?</span>
+      <h2 data-ar="تطبيقان، <span class='accent'>مجتمع رياضي واحد</span>">Two apps, <span class="accent">one sports community</span></h2>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="tab is-on" role="tab" aria-selected="true" data-tab="players"><svg class="icon icon-sm"><use href="#i-user"/></svg><span data-ar="للاعبين والأعضاء">For players &amp; members</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="owners"><svg class="icon icon-sm"><use href="#i-home"/></svg><span data-ar="للمدربين والملاعب">For coaches &amp; venues</span></button>
+      <span class="tab-ink"></span>
+    </div>
+    <div class="tab-panels">
+      <div class="tab-panel is-on" data-panel="players" role="tabpanel">
+        <div class="tp-copy">
+          <h3 data-ar="لياقة هاب">LYAQA Hub</h3>
+          <p class="sub" data-ar="أكثر من تطبيق رياضي. أسلوب حياة يتحرك معك.">More than a sports app. A lifestyle that moves with you.</p>
+          <ul class="tp-list">
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="اعثر على الملاعب والحصص بالقرب منك">Find courts and classes near you</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="احجز وادفع بلمسات قليلة">Book and pay in a few taps</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="اقرأ التقييمات واختر بثقة">Read reviews and choose with confidence</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="تسوّق معداتك الرياضية الأصلية">Shop genuine sports gear</span></li>
+          </ul>
+          <div class="store-row">
+            <a href="https://apps.apple.com/app/lyaqa-hub/id6449024615" target="_blank" rel="noopener" class="store-btn store-ios"><svg><use href="#i-apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+            <a href="https://play.google.com/store/apps/details?id=com.lyaqa.customer" target="_blank" rel="noopener" class="store-btn store-android"><svg><use href="#i-gplay"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+          </div>
+        </div>
+        <div class="tp-visual"><img loading="lazy" decoding="async" src="../images/features.webp" alt="LYAQA Hub app screens" width="473" height="558" /></div>
+      </div>
+      <div class="tab-panel" data-panel="owners" role="tabpanel" hidden>
+        <div class="tp-copy">
+          <h3 data-ar="لياقة فيندور">Lyaqa Vendor</h3>
+          <p class="sub" data-ar="املأ جدولك، وأدِر كل حجز، وصِل إلى عملاء جدد، كل ذلك من هاتفك.">Fill your schedule, manage every booking and reach new customers, all from your phone.</p>
+          <ul class="tp-list">
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="ليجدك العملاء">Get discovered</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="أدِر الحجوزات بسهولة">Manage bookings with ease</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="شاهد عملك في نظرة واحدة">See your business at a glance</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-ar="ابنِ سمعتك">Build your reputation</span></li>
+          </ul>
+          <div class="store-row">
+            <a href="https://apps.apple.com/app/lyaqa-partner/id6449032831" target="_blank" rel="noopener" class="store-btn store-ios"><svg><use href="#i-apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+            <a href="https://play.google.com/store/apps/details?id=com.lyaqa.vendor" target="_blank" rel="noopener" class="store-btn store-android"><svg><use href="#i-gplay"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+          </div>
+        </div>
+        <div class="tp-visual">
+          <div class="mini-dash">
+            <div class="md-head"><strong data-ar="لوحة التحكم">Dashboard</strong><span data-ar="اليوم">Today</span></div>
+            <div class="md-kpis">
+              <div><svg class="icon icon-sm"><use href="#i-calendar"/></svg><small data-ar="حجوزات اليوم">Today's bookings</small><i style="--w:72%"></i></div>
+              <div><svg class="icon icon-sm"><use href="#i-bag"/></svg><small data-ar="الطلبات اليومية">Daily orders</small><i style="--w:48%"></i></div>
+              <div><svg class="icon icon-sm"><use href="#i-chart"/></svg><small data-ar="الأرباح الأسبوعية">Weekly earnings</small><i style="--w:84%"></i></div>
+            </div>
+            <div class="md-bars"><i style="--h:40%"></i><i style="--h:58%"></i><i style="--h:46%"></i><i style="--h:70%"></i><i style="--h:92%"></i><i style="--h:78%"></i><i style="--h:62%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="section compare" id="compare">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="label" data-ar="الفرق">The difference</span>
+      <h2 data-ar="بدون لياقة <span class='accent'>ومع لياقة</span>">Without LYAQA <span class="accent">vs with LYAQA</span></h2>
+      <p class="lead" data-ar="اسحب الشريط لتشاهد الفرق.">Drag the slider to see the difference.</p>
+    </div>
+    <div class="ba reveal" id="ba" style="--pos:50%">
+      <div class="ba-side ba-before">
+        <div class="ba-inner">
+          <span class="ba-tag" data-ar="بدون لياقة">Without LYAQA</span>
+          <ul>
+            <li><svg class="icon"><use href="#i-phone"/></svg><span data-ar="اتصالات مع كل ملعب على حدة">Calling venues one by one</span></li>
+            <li><svg class="icon"><use href="#i-clock"/></svg><span data-ar="انتظار الرد لتعرف إن كان الموعد متاحاً">Waiting to hear if a slot is free</span></li>
+            <li><svg class="icon"><use href="#i-x"/></svg><span data-ar="أسعار غير واضحة حتى تصل">Prices you only learn on arrival</span></li>
+            <li><svg class="icon"><use href="#i-x"/></svg><span data-ar="لا تقييمات تساعدك على الاختيار">No reviews to help you choose</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-side ba-after">
+        <div class="ba-inner">
+          <span class="ba-tag" data-ar="مع لياقة">With LYAQA</span>
+          <ul>
+            <li><svg class="icon"><use href="#i-locate"/></svg><span data-ar="أقرب الملاعب والحصص تظهر أولاً">The closest courts and classes come first</span></li>
+            <li><svg class="icon"><use href="#i-tap"/></svg><span data-ar="احجز بلمسات قليلة، بلا اتصالات ولا انتظار">Book in a few taps. No calls, no waiting</span></li>
+            <li><svg class="icon"><use href="#i-shield"/></svg><span data-ar="ادفع إلكترونياً بأمان">Pay securely online</span></li>
+            <li><svg class="icon"><use href="#i-star"/></svg><span data-ar="تقييمات وآراء من لاعبين حقيقيين">Ratings and reviews from real players</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-handle" aria-hidden="true"><span><svg class="icon icon-sm"><use href="#i-back"/></svg><svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></div>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare without and with LYAQA" />
     </div>
   </div>
 </section>
@@ -402,7 +551,7 @@
       <div class="app-visual reveal">
         <div class="app-circle"></div>
         <img class="app-dots" src="../images/mobileAppDots.svg" alt="" aria-hidden="true" />
-        <img class="app-phones" src="../images/features.png" alt="LYAQA Hub app: home screen and football screen" width="473" height="558" />
+        <img loading="lazy" decoding="async" class="app-phones" src="../images/features.webp" alt="LYAQA Hub app: home screen and football screen" width="473" height="558" />
       </div>
     </div>
 
@@ -530,6 +679,56 @@
   </div>
 </section>
 
+<!-- ================= LIST YOUR VENUE ================= -->
+<section class="section listv" id="list-venue">
+  <div class="container listv-grid">
+    <div class="listv-copy reveal">
+      <span class="label" data-ar="لأصحاب الملاعب">For venue owners</span>
+      <h2 data-ar="سجّل ملعبك <span class='accent'>على لياقة</span>">List your venue <span class="accent">on LYAQA</span></h2>
+      <p class="lead" data-ar="عبّئ البيانات وسيتواصل معك فريقنا لمساعدتك على البدء.">Fill in your details and our team will get in touch to help you get started.</p>
+      <ol class="listv-steps">
+        <li data-ar="حمّل لياقة فيندور وأنشئ حسابك.">Download Lyaqa Vendor and create your account.</li>
+        <li data-ar="أضف خدماتك وصورك وأسعارك.">Add your services, photos and prices.</li>
+        <li data-ar="ابدأ باستقبال الحجوزات.">Start receiving bookings.</li>
+      </ol>
+    </div>
+    <form class="listv-form glass reveal" id="venueForm" novalidate>
+      <div class="f-row">
+        <label class="f-field"><span data-ar="الاسم">Your name</span><input name="name" required autocomplete="name" data-ph-en="e.g. Ahmed" data-ph-ar="مثال: أحمد" placeholder="e.g. Ahmed" /></label>
+        <label class="f-field"><span data-ar="رقم الهاتف">Phone</span><input name="phone" type="tel" required autocomplete="tel" dir="ltr" placeholder="+971 5x xxx xxxx" /></label>
+      </div>
+      <label class="f-field"><span data-ar="اسم النشاط">Business name</span><input name="business" required data-ph-en="Venue, club, studio or store" data-ph-ar="ملعب، نادٍ، استوديو أو متجر" placeholder="Venue, club, studio or store" /></label>
+      <div class="f-row">
+        <label class="f-field"><span data-ar="نوع النشاط">Type</span>
+          <select name="type">
+            <option data-ar="ملعب">Pitch</option>
+            <option data-ar="نادي بادل">Padel club</option>
+            <option data-ar="استوديو">Studio</option>
+            <option data-ar="أكاديمية تدريب">Training academy</option>
+            <option data-ar="متجر رياضي">Sports store</option>
+          </select>
+        </label>
+        <label class="f-field"><span data-ar="المدينة">City</span>
+          <select name="city">
+            <option data-ar="دبي">Dubai</option>
+            <option data-ar="أبوظبي">Abu Dhabi</option>
+            <option data-ar="الشارقة">Sharjah</option>
+            <option data-ar="عجمان">Ajman</option>
+            <option data-ar="رأس الخيمة">Ras Al Khaimah</option>
+            <option data-ar="الفجيرة">Fujairah</option>
+            <option data-ar="أم القيوين">Umm Al Quwain</option>
+          </select>
+        </label>
+      </div>
+      <p class="f-error" id="formError" hidden data-ar="يرجى تعبئة الاسم ورقم الهاتف واسم النشاط.">Please fill in your name, phone and business name.</p>
+      <div class="f-actions">
+        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-wa"/></svg><span data-ar="إرسال عبر واتساب">Send via WhatsApp</span></button>
+        <button class="btn btn-outline" type="button" id="formEmail"><svg class="icon icon-sm"><use href="#i-mail"/></svg><span data-ar="أو عبر الإيميل">Or by email</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- ================= ABOUT ================= -->
 <section class="section about" id="about">
   <div class="blob b1"></div>
@@ -562,6 +761,32 @@
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS (placeholders) ================= -->
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="partners-head reveal">
+      <p data-ar="ملاعب ونوادٍ على لياقة">Venues and clubs on LYAQA</p>
+      <span class="sample-badge" data-ar="شعارات تجريبية — ضعوا شعارات شركائكم">Placeholder logos — add your partners</span>
+    </div>
+  </div>
+  <div class="logo-strip"><div class="logo-track" id="logoTrack"></div></div>
+</section>
+
+<!-- ================= REVIEWS (sample) ================= -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="label" data-ar="آراء اللاعبين">Player reviews</span>
+      <h2 data-ar="ماذا يقول <span class='accent'>مجتمعنا</span>">What our <span class="accent">community says</span></h2>
+      <span class="sample-badge" data-ar="آراء تجريبية — استبدلوها بآراء حقيقية من المتاجر">Sample reviews — replace with real ones from the stores</span>
+    </div>
+  </div>
+  <div class="rev-rows">
+    <div class="rev-row"><div class="rev-track" id="revTrack1"></div></div>
+    <div class="rev-row rev-rev"><div class="rev-track" id="revTrack2"></div></div>
   </div>
 </section>
 
@@ -602,7 +827,7 @@
       <div class="af-badge a glass"><svg class="icon"><use href="#i-shield"/></svg><span data-ar="دخول برمز OTP">OTP sign-in</span></div>
       <div class="af-badge b glass"><svg class="icon"><use href="#i-star"/></svg><span data-ar="تقييمات حقيقية">Real player reviews</span></div>
       <div class="otp-phone">
-        <img class="otp-img" src="../images/login-screen.png" alt="LYAQA sign-in screen with OTP" width="197" height="428" />
+        <img loading="lazy" decoding="async" class="otp-img" src="../images/login-screen.webp" alt="LYAQA sign-in screen with OTP" width="197" height="428" />
       </div>
     </div>
   </div>
@@ -623,47 +848,54 @@
       </div>
     </div>
 
+    <div class="faq-col">
+    <label class="faq-search glass">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input type="search" id="faqSearch" data-ph-en="Search questions…" data-ph-ar="ابحث في الأسئلة…" placeholder="Search questions…" aria-label="Search questions" />
+    </label>
+    <p class="faq-none" id="faqNone" hidden data-ar="لا توجد نتائج. جرّب كلمة أخرى أو تواصل معنا.">No results. Try another word or contact us.</p>
     <div class="faq-list">
-      <details class="faq-item glass reveal" open>
+      <details class="faq-item glass reveal" id="faq-1" open>
         <summary><span data-ar="ما هو لياقة؟">What is LYAQA?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="لياقة تطبيق رياضي شامل في الإمارات لحجز الملاعب والاشتراك في حصص اللياقة والدورات وتسوّق المستلزمات الرياضية.">LYAQA is an all-in-one sports app in the UAE for booking courts and playgrounds, joining fitness classes and courses, and shopping sports gear.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-2">
         <summary><span data-ar="كيف أحجز ملعبًا؟">How do I book a court or playground?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="ابحث عن ملعب قريب منك، واختر الموعد، واضغط «احجز الآن»، وادفع إلكترونيًا بأمان.">Search for a venue near you, choose your time, tap Book Now, and pay securely online.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-3">
         <summary><span data-ar="كيف أنشئ حسابًا وأسجّل الدخول؟">How do I create an account and log in?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="أدخل رقم هاتفك المسجّل واطلب رمز تحقق لمرة واحدة (OTP)، ثم أدخل الرمز لتسجيل الدخول.">Enter your registered mobile number, request a one-time password (OTP), and enter the code to log in.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-4">
         <summary><span data-ar="هل يمكنني العثور على مرافق رياضية قريبة مني؟">Can I find sports facilities near me?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="نعم، يعرض لك البحث حسب الموقع أقرب الملاعب والمرافق الرياضية أولًا.">Yes. Location-based search shows the closest courts, turfs, and sports facilities first.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-5">
         <summary><span data-ar="ما الرياضات والأنشطة المتاحة في لياقة؟">Which sports and activities are available on LYAQA?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="يغطي لياقة الملاعب الرياضية وحصص اللياقة والتغذية وبرامج التدريب مثل اليوجا والفنون القتالية والدورات والأنشطة الترفيهية، وقد تختلف الخيارات حسب الموقع.">LYAQA covers sports venues, fitness classes, nutrition, training programs such as yoga and martial arts, courses, and entertainment. Options may vary by location.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-6">
         <summary><span data-ar="هل يمكنني شراء منتجات رياضية من لياقة؟">Can I buy sports products on LYAQA?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="نعم. يوفر المتجر الإلكتروني ملابس وأحذية وإكسسوارات رياضية أصلية من أفضل العلامات، وتصلك حتى باب بيتك.">Yes. The LYAQA online store offers genuine sportswear, footwear, and accessories from top brands, delivered to your door.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-7">
         <summary><span data-ar="كيف أقيّم ملعبًا أو أكتب مراجعة؟">How can I rate and review a venue?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="بعد تجربتك، شارك تقييمك وملاحظاتك داخل التطبيق لمساعدة اللاعبين الآخرين وأصحاب الملاعب.">After your experience, share your rating and feedback in the app to help other players and venues.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-8">
         <summary><span data-ar="أملك ملعبًا رياضيًا. هل يمكنني عرضه على لياقة؟">I own a sports venue. Can I list it on LYAQA?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="نعم. حمّل تطبيق لياقة للشركاء لتدير حجوزاتك وطلباتك وأرباحك وتصل إلى لاعبين أكثر في أنحاء الإمارات.">Yes. Download the LYAQA Partner app to manage bookings, orders, and earnings and reach more players across the UAE.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-9">
         <summary><span data-ar="هل تحميل تطبيق لياقة مجاني؟">Is the LYAQA app free to download?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="نعم، تطبيق لياقة مجاني للتحميل من App Store وGoogle Play.">Yes. LYAQA is free to download on the App Store and Google Play.</p>
       </details>
-      <details class="faq-item glass reveal">
+      <details class="faq-item glass reveal" id="faq-10">
         <summary><span data-ar="كيف يمكنني التواصل مع لياقة؟">How can I contact LYAQA?</span><span class="q-ic"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span></summary>
         <p class="answer" data-ar="يمكنك التواصل معنا عبر البريد الإلكتروني info@lyaqahub.com أو عبر الهاتف على الرقم <span dir='ltr'>+971 58 897 1390</span>.">You can reach us by email at info@lyaqahub.com or by phone at +971 58 897 1390.</p>
       </details>
+    </div>
     </div>
   </div>
 </section>
@@ -762,6 +994,40 @@
     </div>
   </div>
 </footer>
+
+
+<!-- ================= FLOATING UI ================= -->
+<a class="wa-fab" id="waFab" href="https://wa.me/971588971390" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg class="icon"><use href="#i-wa"/></svg>
+  <span class="wa-tip" data-ar="تواصل معنا">Chat with us</span>
+</a>
+
+<div class="app-bar" id="appBar" aria-hidden="true">
+  <img src="../images/favicon.svg" alt="" width="40" height="40" />
+  <div class="ab-text"><strong>LYAQA Hub</strong><small data-ar="مجاني · احجز أول نشاط لك اليوم">Free · Book your first activity today</small></div>
+  <a class="btn btn-primary btn-sm js-get-app" href="download.html" data-ar="حمّل">Get</a>
+  <button class="ab-close" id="appBarClose" type="button" aria-label="Close"><svg class="icon icon-sm"><use href="#i-x"/></svg></button>
+</div>
+
+<div class="watch-modal" id="watchModal" hidden>
+  <div class="qr-backdrop" data-wclose></div>
+  <div class="watch-dialog" role="dialog" aria-modal="true" aria-label="LYAQA app preview">
+    <button class="qr-close" type="button" data-wclose aria-label="Close">&times;</button>
+    <div class="demo-phone">
+      <div class="demo-bars" id="demoBars"></div>
+      <div class="demo-screen" id="demoScreen">
+        <img src="../images/login-screen.webp" alt="" />
+        <img src="../images/screen-home.webp" alt="" />
+        <img src="../images/screen-booking.webp" alt="" />
+        <img src="../images/screen-store.webp" alt="" />
+        <span class="demo-tap" id="demoTap"></span>
+      </div>
+    </div>
+    <p class="demo-cap" id="demoCap"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   // Sticky header style
@@ -908,6 +1174,221 @@
   const stepIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) setStep(+en.target.dataset.step); }), { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach(s => stepIO.observe(s));
   dots.forEach((d, i) => d.addEventListener('click', () => steps[i].scrollIntoView({ behavior: 'smooth', block: 'center' })));
+
+
+  // ===== v2.2 helpers =====
+  const isAr = () => document.documentElement.lang === 'ar';
+  const T = (en, ar) => (isAr() ? ar : en);
+  const toastEl = document.getElementById('toast');
+  let toastT;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2400); };
+  const onLang = fn => { document.getElementById('langBtn').addEventListener('click', () => setTimeout(fn, 0)); setTimeout(fn, 0); };
+  // placeholders follow the language
+  onLang(() => document.querySelectorAll('[data-ph-ar]').forEach(el => { el.placeholder = isAr() ? el.dataset.phAr : el.dataset.phEn; }));
+
+  // ===== 5. Dark mode =====
+  const themeBtn = document.getElementById('themeBtn');
+  const setTheme = t => {
+    document.documentElement.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0d1240' : '#4d5dee';
+    try { localStorage.setItem('lyaqa-theme', t); } catch (e) {}
+  };
+  try { if (localStorage.getItem('lyaqa-theme') === 'dark') setTheme('dark'); } catch (e) {}
+  themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  // ===== 2. WhatsApp + 1. sticky app bar =====
+  const waFab = document.getElementById('waFab');
+  onLang(() => { waFab.href = 'https://wa.me/971588971390?text=' + encodeURIComponent(T('Hi LYAQA, I have a question about the app.', 'مرحباً لياقة، عندي سؤال عن التطبيق.')); });
+  const appBar = document.getElementById('appBar');
+  let barClosed = false;
+  try { barClosed = sessionStorage.getItem('lyaqa-bar') === '1'; } catch (e) {}
+  const finalCta = document.getElementById('download');
+  let ctaVisible = false;
+  new IntersectionObserver(es => { ctaVisible = es[0].isIntersecting; onBar(); }, { threshold: .2 }).observe(finalCta);
+  const onBar = () => {
+    const show = !barClosed && scrollY > 600 && !ctaVisible;
+    appBar.classList.toggle('show', show);
+    document.body.classList.toggle('bar-on', show);
+  };
+  addEventListener('scroll', onBar, { passive: true }); onBar();
+  document.getElementById('appBarClose').addEventListener('click', () => { barClosed = true; try { sessionStorage.setItem('lyaqa-bar', '1'); } catch (e) {} onBar(); });
+
+  // ===== 3. UAE map =====
+  const CITY = {
+    dubai: { en: 'Dubai', ar: 'دبي', areas: [['Dubai Marina', 'دبي مارينا'], ['Jumeirah', 'جميرا'], ['Dubai Sports City', 'مدينة دبي الرياضية']] },
+    abudhabi: { en: 'Abu Dhabi', ar: 'أبوظبي', areas: [] },
+    sharjah: { en: 'Sharjah', ar: 'الشارقة', areas: [] }
+  };
+  let curCity = 'dubai';
+  const renderCity = () => {
+    const c = CITY[curCity];
+    const count = document.querySelectorAll(`.venue[data-city="${curCity}"]`).length;
+    document.getElementById('cityName').textContent = T(c.en, c.ar);
+    document.getElementById('cityInfo').textContent = count
+      ? T(`${count} venues near you on this page, and more in the app.`, `${count} أماكن قريبة منك في هذه الصفحة، والمزيد في التطبيق.`)
+      : T('Download the app to see the venues in this city.', 'حمّل التطبيق لتشاهد الأماكن في هذه المدينة.');
+    document.getElementById('cityAreas').innerHTML = c.areas.map(a => `<span>${T(a[0], a[1])}</span>`).join('');
+    const cta = document.getElementById('cityCta');
+    cta.textContent = count ? T('View venues', 'شاهد الأماكن') : T('Get the App', 'حمّل التطبيق');
+    cta.classList.toggle('js-city-app', !count);
+    document.querySelectorAll('.city').forEach(g => g.classList.toggle('is-on', g.dataset.city === curCity));
+    const card = document.getElementById('cityCard'); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
+  };
+  document.querySelectorAll('.city').forEach(g => {
+    const pick = () => { curCity = g.dataset.city; renderCity(); };
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  document.getElementById('cityCta').addEventListener('click', e => {
+    e.preventDefault();
+    if (e.currentTarget.classList.contains('js-city-app')) { if (STORE) window.open(STORE, '_blank', 'noopener'); else openQR(); }
+    else { applyFilter(null); document.getElementById('venues').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  onLang(renderCity);
+
+  // ===== 9. Counters (SAMPLE values — replace with real numbers) =====
+  const STATS = [
+    { n: 120, suffix: '+', en: 'Venues & clubs', ar: 'ملعب ونادٍ', icon: 'i-pin' },
+    { n: 60, suffix: '+', en: 'Coaches & trainers', ar: 'مدرب', icon: 'i-user' },
+    { n: 8, suffix: '', en: 'Sports to play', ar: 'رياضات', icon: 'i-ball' },
+    { n: 5000, suffix: '+', en: 'Bookings', ar: 'حجز', icon: 'i-calendar' }
+  ];
+  const sg = document.getElementById('statsGrid');
+  sg.innerHTML = STATS.map(s => `<div class="stat"><span class="stat-ic"><svg class="icon"><use href="#${s.icon}"/></svg></span><strong><span class="stat-n" data-n="${s.n}">0</span>${s.suffix}</strong><small data-ar="${s.ar}">${s.en}</small></div>`).join('');
+  const countUp = el => {
+    const target = +el.dataset.n, t0 = performance.now(), dur = 1600;
+    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(target * e).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { sg.querySelectorAll('.stat-n').forEach(countUp); o.disconnect(); } }), { threshold: .4 }).observe(sg);
+
+  // ===== 6. Tabs =====
+  const tabs = [...document.querySelectorAll('.tab')], ink = document.querySelector('.tab-ink');
+  const moveInk = () => { const on = document.querySelector('.tab.is-on'); ink.style.width = on.offsetWidth + 'px'; ink.style.transform = `translateX(${on.offsetLeft}px)`; };
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.classList.toggle('is-on', x === t); x.setAttribute('aria-selected', x === t); });
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      const on = p.dataset.panel === t.dataset.tab;
+      if (on) { p.hidden = false; requestAnimationFrame(() => p.classList.add('is-on')); } else { p.classList.remove('is-on'); p.hidden = true; }
+    });
+    moveInk();
+  }));
+  addEventListener('resize', moveInk); onLang(moveInk); setTimeout(moveInk, 300);
+
+  // ===== 4. Before / after slider =====
+  const ba = document.getElementById('ba'), baRange = ba.querySelector('.ba-range');
+  const setPos = v => { ba.style.setProperty('--pos', v + '%'); baRange.value = v; };
+  baRange.addEventListener('input', () => setPos(baRange.value));
+  let baDrag = false;
+  const baVert = () => matchMedia('(max-width: 640px)').matches;
+  const baMove = e => { const r = ba.getBoundingClientRect(); let p = baVert() ? (e.clientY - r.top) / r.height * 100 : (e.clientX - r.left) / r.width * 100; if (!baVert() && isAr()) p = 100 - p; setPos(Math.max(0, Math.min(100, p)).toFixed(1)); };
+  ba.addEventListener('pointerdown', e => { baDrag = true; ba.setPointerCapture(e.pointerId); baMove(e); });
+  ba.addEventListener('pointermove', e => { if (baDrag) baMove(e); });
+  ba.addEventListener('pointerup', () => { baDrag = false; });
+  // gentle hint animation the first time it's seen
+  new IntersectionObserver((es, o) => es.forEach(en => {
+    if (!en.isIntersecting) return; o.disconnect();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let t0; const anim = t => { t0 = t0 || t; const k = (t - t0) / 1800; if (k >= 1 || baDrag) { if (!baDrag) setPos(50); return; } setPos((50 + Math.sin(k * Math.PI * 2) * 22).toFixed(1)); requestAnimationFrame(anim); };
+    setTimeout(() => requestAnimationFrame(anim), 500);
+  }), { threshold: .5 }).observe(ba);
+
+  // ===== 12. List your venue form =====
+  const vf = document.getElementById('venueForm');
+  const vfMsg = () => {
+    const d = new FormData(vf), g = k => (d.get(k) || '').toString().trim();
+    const sel = n => vf.querySelector(`[name="${n}"]`).selectedOptions[0].textContent.trim();
+    if (!g('name') || !g('phone') || !g('business')) { document.getElementById('formError').hidden = false; vf.classList.remove('shake'); void vf.offsetWidth; vf.classList.add('shake'); return null; }
+    document.getElementById('formError').hidden = true;
+    return T(
+      `Hello LYAQA, I'd like to list my business.\nName: ${g('name')}\nPhone: ${g('phone')}\nBusiness: ${g('business')}\nType: ${sel('type')}\nCity: ${sel('city')}`,
+      `مرحباً لياقة، أرغب بتسجيل نشاطي.\nالاسم: ${g('name')}\nالهاتف: ${g('phone')}\nالنشاط: ${g('business')}\nالنوع: ${sel('type')}\nالمدينة: ${sel('city')}`);
+  };
+  vf.addEventListener('submit', e => {
+    e.preventDefault(); const m = vfMsg(); if (!m) return;
+    toast(T('Opening WhatsApp…', 'جاري فتح واتساب…'));
+    window.open('https://wa.me/971588971390?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  });
+  document.getElementById('formEmail').addEventListener('click', () => {
+    const m = vfMsg(); if (!m) return;
+    location.href = 'mailto:info@lyaqahub.com?subject=' + encodeURIComponent(T('List my venue on LYAQA', 'تسجيل نشاط على لياقة')) + '&body=' + encodeURIComponent(m);
+  });
+
+  // ===== 11. Partner logos (PLACEHOLDERS — replace with real logos) =====
+  const LOGOS = Array.from({ length: 8 }, (_, i) => ({ src: '', name: 'Partner ' + (i + 1) }));
+  const logoHTML = LOGOS.map(l => l.src
+    ? `<div class="logo-item"><img src="${l.src}" alt="${l.name}" loading="lazy" /></div>`
+    : `<div class="logo-item ph"><svg class="icon icon-sm"><use href="#i-home"/></svg><span data-ar="شعار الشريك">Partner logo</span></div>`).join('');
+  document.getElementById('logoTrack').innerHTML = logoHTML + logoHTML.replace(/class="logo-item/g, 'aria-hidden="true" class="logo-item');
+
+  // ===== 10. Reviews (SAMPLE — replace with real store reviews) =====
+  const REVIEWS = [
+    { en: 'Booked a padel court after work in under a minute. No calls at all.', ar: 'حجزت ملعب بادل بعد الدوام بأقل من دقيقة، بدون أي اتصال.', who: ['Padel player · Dubai Marina', 'لاعب بادل · دبي مارينا'] },
+    { en: 'Finding a pitch for our Friday match is finally easy.', ar: 'أخيراً صار سهل نلاقي ملعب لمباراة الجمعة.', who: ['Football player · Jumeirah', 'لاعب كرة قدم · جميرا'] },
+    { en: 'I can see the prices and reviews before I book. That is all I wanted.', ar: 'بشوف الأسعار والتقييمات قبل ما أحجز، وهاد كل اللي بدي ياه.', who: ['Tennis player · Dubai Sports City', 'لاعبة تنس · مدينة دبي الرياضية'] },
+    { en: 'Joined a morning yoga class near my home through the app.', ar: 'اشتركت بحصة يوغا صباحية قريبة من بيتي من التطبيق.', who: ['Member · Dubai', 'عضوة · دبي'] },
+    { en: 'Bookings come in while I focus on coaching. Simple dashboard.', ar: 'الحجوزات بتوصل وأنا مركز على التدريب. لوحة تحكم بسيطة.', who: ['Coach · Sharjah', 'مدرب · الشارقة'] },
+    { en: 'Ordered new football boots from the store, delivered fast.', ar: 'طلبت حذاء كرة قدم جديد من المتجر ووصل بسرعة.', who: ['Member · Abu Dhabi', 'عضو · أبوظبي'] }
+  ];
+  const revCard = r => `<figure class="rev glass"><div class="rev-stars">★★★★★</div><blockquote data-ar="${r.ar}">${r.en}</blockquote><figcaption><span class="rev-av">${r.who[0][0]}</span><span data-ar="${r.who[1]}">${r.who[0]}</span></figcaption></figure>`;
+  const half1 = REVIEWS.slice(0, 3).concat(REVIEWS.slice(3)).map(revCard).join('');
+  const half2 = REVIEWS.slice(3).concat(REVIEWS.slice(0, 3)).map(revCard).join('');
+  document.getElementById('revTrack1').innerHTML = half1 + half1;
+  document.getElementById('revTrack2').innerHTML = half2 + half2;
+
+  // ===== 7. FAQ search + copy link =====
+  const faqItems = [...document.querySelectorAll('.faq-item')];
+  faqItems.forEach(it => {
+    const ans = it.querySelector('.answer');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'faq-copy';
+    b.innerHTML = '<svg class="icon icon-sm"><use href="#i-link"/></svg><span data-ar="نسخ رابط السؤال">Copy link to this question</span>';
+    b.addEventListener('click', () => {
+      const url = location.href.split('#')[0] + '#' + it.id;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast(T('Link copied', 'تم نسخ الرابط'))).catch(() => { prompt('Copy:', url); });
+    });
+    ans.after(b);
+  });
+  const fs = document.getElementById('faqSearch'), fNone = document.getElementById('faqNone');
+  fs.addEventListener('input', () => {
+    const q = fs.value.trim().toLowerCase(); let n = 0;
+    faqItems.forEach(it => {
+      const hit = !q || it.textContent.toLowerCase().includes(q);
+      it.hidden = !hit; if (hit) n++;
+      if (q && hit && !it.open) it.open = false;
+    });
+    fNone.hidden = n > 0;
+  });
+  if (/^#faq-\d+$/.test(location.hash)) { const it = document.querySelector(location.hash); if (it) { it.open = true; setTimeout(() => it.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400); } }
+
+  // ===== 13. Watch the app (animated demo from real screens; set VIDEO_SRC to use a real video) =====
+  const VIDEO_SRC = '';
+  const wm = document.getElementById('watchModal'), demoScreen = document.getElementById('demoScreen');
+  const DEMO = [
+    { tap: [50, 78], en: 'Sign in with your mobile number and an OTP', ar: 'سجّل دخولك برقم موبايلك ورمز OTP' },
+    { tap: [16, 52], en: 'Find courts, classes and coaches near you', ar: 'اعثر على الملاعب والحصص والمدربين بالقرب منك' },
+    { tap: [50, 85], en: 'Pick a size, date and time, then confirm', ar: 'اختر الحجم والتاريخ والوقت، ثم أكّد' },
+    { tap: [50, 37], en: 'Shop genuine sports gear in the store', ar: 'تسوّق معدات رياضية أصلية من المتجر' }
+  ];
+  if (VIDEO_SRC) demoScreen.innerHTML = `<video src="${VIDEO_SRC}" autoplay muted loop playsinline></video>`;
+  const dShots = [...demoScreen.querySelectorAll('img')], dTap = document.getElementById('demoTap'), dCap = document.getElementById('demoCap');
+  const dBars = document.getElementById('demoBars');
+  dBars.innerHTML = DEMO.map(() => '<i><b></b></i>').join('');
+  let dIdx = 0, dTimer = null;
+  const demoGo = i => {
+    dIdx = i % DEMO.length; const d = DEMO[dIdx];
+    dShots.forEach((s, k) => s.classList.toggle('is-on', k === dIdx));
+    [...dBars.children].forEach((b, k) => { b.className = k < dIdx ? 'done' : k === dIdx ? 'now' : ''; });
+    dCap.textContent = T(d.en, d.ar);
+    dTap.classList.remove('go'); dTap.style.left = d.tap[0] + '%'; dTap.style.top = d.tap[1] + '%'; void dTap.offsetWidth; dTap.classList.add('go');
+    clearTimeout(dTimer); dTimer = setTimeout(() => demoGo(dIdx + 1), 2800);
+  };
+  const openWatch = () => { wm.hidden = false; requestAnimationFrame(() => wm.classList.add('open')); document.body.style.overflow = 'hidden'; if (!VIDEO_SRC) demoGo(0); };
+  const closeWatch = () => { wm.classList.remove('open'); document.body.style.overflow = ''; clearTimeout(dTimer); setTimeout(() => { wm.hidden = true; }, 300); };
+  document.getElementById('watchBtn').addEventListener('click', openWatch);
+  wm.addEventListener('click', e => { if (e.target.closest('[data-wclose]')) closeWatch(); });
+  demoScreen.addEventListener('click', () => { if (!VIDEO_SRC) demoGo(dIdx + 1); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !wm.hidden) closeWatch(); });
 
   // ===== Interactive light & motion (desktop pointers only) =====
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
