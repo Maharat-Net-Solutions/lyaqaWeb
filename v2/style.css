@@ -1480,3 +1480,104 @@ body, .glass, .section, .header .nav { transition: background-color .4s, color .
 }
 [data-theme="dark"] .btn-outline { color: var(--sky-300); background: rgba(255,255,255,.04); border-color: var(--line); }
 [data-theme="dark"] .faq-copy { color: var(--sky-300); }
+
+/* =========================================================
+   v2.3 — white hero banner, form & 1:1 booking
+   ========================================================= */
+/* Logo without subtitle */
+.logo-text strong { font-size: 24px; }
+
+/* ---------- White hero ---------- */
+.hero {
+  color: var(--ink);
+  background:
+    radial-gradient(900px 520px at 88% 6%, rgba(83,203,255,.20), transparent 60%),
+    radial-gradient(800px 520px at -5% 100%, rgba(125,139,247,.16), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+}
+.hero-grid-bg { opacity: .55; background-image: linear-gradient(rgba(77,93,238,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(77,93,238,.10) 1px, transparent 1px); }
+.hero .blob.b1 { background: var(--sky-400); opacity: .16; }
+.hero .blob.b2 { background: var(--blue-500); opacity: .12; }
+.hero .blob.b3 { background: #a9b3ff; opacity: .16; }
+.hero h1 { color: var(--ink); }
+.hero h1 .grad { background-image: linear-gradient(90deg, var(--blue-600), var(--sky-400), var(--blue-600), var(--sky-400)); }
+.hero .tagline { color: var(--blue-600); }
+.hero .hero-desc { color: var(--text); }
+/* the hero chip ("UAE · DUBAI") now stands out clearly */
+.hero .label.on-dark { color: var(--blue-600); background: #fff; border-color: rgba(77,93,238,.22); box-shadow: 0 8px 20px -12px rgba(77,93,238,.5); }
+.hero .btn-ghost { color: var(--blue-600); background: #fff; border-color: rgba(77,93,238,.25); box-shadow: 0 8px 20px -14px rgba(77,93,238,.5); }
+.hero .btn-ghost:hover { background: rgba(77,93,238,.06); }
+.hero .store-btn.glassy { background: var(--ink); border-color: transparent; }
+.hero .store-btn.glassy:hover { background: var(--navy-800); }
+.hero .ring { border-color: rgba(77,93,238,.14); }
+.hero-img { filter: drop-shadow(0 34px 40px rgba(61,74,214,.28)); }
+.hero .float-card { color: var(--ink); background: rgba(255,255,255,.86); border-color: #fff; box-shadow: 0 20px 40px -18px rgba(61,74,214,.45); }
+.hero .float-card small { color: var(--muted); opacity: 1; }
+.hero .float-card.is-active { color: #fff; background: linear-gradient(135deg, var(--blue-500), var(--navy-800)); border-color: transparent; }
+.hero .float-card.is-active small { color: rgba(255,255,255,.8); }
+.hero .float-card.is-active .fc-ic { background: rgba(255,255,255,.2); }
+.hero > .spot { background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgba(83,203,255,.16), transparent 60%), radial-gradient(240px circle at var(--sx, 50%) var(--sy, 50%), rgba(77,93,238,.12), transparent 70%); }
+.watch-btn { border-color: rgba(77,93,238,.15); }
+
+/* keep the dark-mode hero dark */
+[data-theme="dark"] .hero { color: #fff; }
+[data-theme="dark"] .hero h1 { color: #fff; }
+[data-theme="dark"] .hero h1 .grad { background-image: linear-gradient(90deg, #fff, var(--sky-300), #fff, var(--sky-300)); }
+[data-theme="dark"] .hero .tagline { color: #dff4ff; }
+[data-theme="dark"] .hero .hero-desc { color: rgba(255,255,255,.82); }
+[data-theme="dark"] .hero .label.on-dark { color: var(--sky-300); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); box-shadow: none; }
+[data-theme="dark"] .hero .btn-ghost { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); box-shadow: none; }
+[data-theme="dark"] .hero .store-btn.glassy { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); }
+[data-theme="dark"] .hero .float-card { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+[data-theme="dark"] .hero .float-card small { color: rgba(255,255,255,.75); }
+[data-theme="dark"] .hero-grid-bg { opacity: .12; background-image: linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px); }
+
+/* ---------- Interest / meeting box ---------- */
+.listv-box { padding: 14px; border-radius: 28px; }
+.listv-box .listv-form { padding: 16px 16px 18px; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ltabs { position: relative; display: flex; padding: 5px; border-radius: 18px; background: rgba(77,93,238,.07); }
+.ltab { position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px; border: 0; border-radius: 14px; background: none; font-weight: 600; font-size: 14px; color: var(--muted); transition: color .3s; }
+.ltab.is-on { color: #fff; }
+.ltab-ink { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 14px; background: linear-gradient(135deg, var(--blue-500), var(--navy-800)); box-shadow: 0 10px 22px -10px rgba(77,93,238,.8); transition: transform .45s cubic-bezier(.3,1.2,.5,1), width .45s; }
+.lpanel { opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .45s cubic-bezier(.2,.7,.2,1); }
+.lpanel.is-on { opacity: 1; transform: none; }
+.lpanel[hidden] { display: none; }
+.f-field textarea { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.9); font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); outline: none; resize: vertical; min-height: 92px; transition: border-color .2s, box-shadow .2s; }
+.f-field textarea:focus { border-color: var(--blue-500); box-shadow: 0 0 0 4px rgba(77,93,238,.15); }
+.f-other.pop, .meet-summary.pop { animation: fadeUp .4s ease both; }
+
+/* ---------- 1:1 meeting ---------- */
+.meet { padding: 18px 16px 16px; display: grid; gap: 14px; }
+.meet.shake { animation: shake .45s; }
+.meet-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--blue-600); background: rgba(77,93,238,.08); border: 1px solid var(--line); }
+.meet-head h3 { font-size: 20px; font-weight: 800; margin: 12px 0 6px; }
+.meet-head p { font-size: 14.5px; }
+.meet-step { display: flex; align-items: center; gap: 10px; margin-top: 4px; color: var(--ink); font-size: 14px; }
+.ms-n { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--sky-400), var(--blue-600)); }
+.meet-days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.meet-times { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.mchip { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 4px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.mchip small { font-size: 11px; color: var(--muted); }
+.mchip strong { font-size: 18px; line-height: 1.1; }
+.mchip.time { font-weight: 700; font-size: 14px; padding: 11px 4px; font-family: var(--font-en); }
+.mchip:hover { border-color: var(--blue-500); transform: translateY(-2px); }
+.mchip.is-on { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--blue-500), var(--navy-800)); box-shadow: 0 10px 20px -10px rgba(77,93,238,.8); }
+.mchip.is-on small { color: rgba(255,255,255,.8); }
+.meet-summary { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 14px; font-size: 14px; color: var(--ink); background: rgba(83,203,255,.12); border: 1px solid rgba(83,203,255,.35); }
+.meet-summary .icon { color: var(--blue-600); }
+.meet-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.meet-embed iframe { width: 100%; height: 620px; border: 0; border-radius: 18px; background: #fff; }
+
+@media (max-width: 640px) {
+  .listv-box { padding: 10px; border-radius: 22px; }
+  .ltab { font-size: 12.5px; padding: 10px 6px; }
+  .ltab .icon { display: none; }
+  .meet-days, .meet-times { grid-template-columns: repeat(3, 1fr); }
+  .logo-text strong { font-size: 21px; }
+}
+
+/* dark */
+[data-theme="dark"] .ltabs { background: rgba(255,255,255,.05); }
+[data-theme="dark"] .mchip { background: rgba(255,255,255,.04); color: var(--ink); }
+[data-theme="dark"] .f-field textarea { background: rgba(255,255,255,.05); color: var(--ink); }
+[data-theme="dark"] .meet-badge { color: var(--sky-300); background: rgba(125,139,247,.12); }
