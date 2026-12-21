@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download LYAQA Hub</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#4d5dee" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; text-align: center;
+      background: radial-gradient(600px 400px at 90% 0%, rgba(83,203,255,.55), transparent 60%), linear-gradient(160deg, #5a69f4, #4d5dee 45%, #3a47d4); }
+    .box { padding: 32px 24px; max-width: 360px; }
+    img { width: 72px; height: 72px; }
+    h1 { font-size: 24px; margin: 16px 0 6px; }
+    p { opacity: .85; margin: 0 0 22px; }
+    a { display: block; margin: 10px 0; padding: 14px 20px; border-radius: 14px; font-weight: 700; text-decoration: none; color: #3a47d4; background: #fff; }
+    a.alt { color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="../images/favicon.svg" alt="LYAQA" />
+    <h1>LYAQA Hub</h1>
+    <p>Opening your app store… / جاري فتح المتجر…</p>
+    <a id="ios" href="https://apps.apple.com/app/lyaqa-hub/id6449024615">App Store</a>
+    <a id="android" class="alt" href="https://play.google.com/store/apps/details?id=com.lyaqa.customer">Google Play</a>
+  </div>
+  <script>
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    if (ios) location.replace(document.getElementById('ios').href);
+    else if (android) location.replace(document.getElementById('android').href);
+  </script>
+</body>
+</html>
