@@ -1581,3 +1581,11 @@ body, .glass, .section, .header .nav { transition: background-color .4s, color .
 [data-theme="dark"] .mchip { background: rgba(255,255,255,.04); color: var(--ink); }
 [data-theme="dark"] .f-field textarea { background: rgba(255,255,255,.05); color: var(--ink); }
 [data-theme="dark"] .meet-badge { color: var(--sky-300); background: rgba(125,139,247,.12); }
+
+/* Official logo */
+.logo-img { display: block; height: 40px; width: auto; }
+.logo-on-dark { display: none; }
+[data-theme="dark"] .header .logo-on-light { display: none; }
+[data-theme="dark"] .header .logo-on-dark { display: block; }
+.footer-logo .logo-img { height: 44px; }
+@media (max-width: 640px) { .logo-img { height: 34px; } }
